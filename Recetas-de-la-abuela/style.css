@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap');
+
+:root {
+    --primary-color: #FFDDC1; /* Durazno claro */
+    --secondary-color: #B2DFDB; /* Verde menta claro */
+    --accent-color: #F8BBD0; /* Rosa pastel */
+    --text-dark: #4A4A4A;
+    --text-light: #777;
+    --white: #FFFFFF;
+    --border-light: #E0E0E0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Imagen de fondo de la abuela cocinando */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://via.placeholder.com/1920x1080/FFDDC1/808080?text=Abuela+cocinando+en+cocina+tradicional+colombiana+colores+pasteles');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0.3; /* Ajusta la opacidad para que no opaque el contenido */
+    z-index: -1;
+}
+
+header {
+    background-color: var(--accent-color);
+    color: var(--white);
+    text-align: center;
+    padding: 2rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+header p {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0;
+}
+
+main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    background-color: rgba(255, 255, 255, 0.9); /* Fondo semitransparente para el contenido */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Estilos para el index (lista de recetas) */
+.index-main {
+    text-align: center;
+}
+
+.recipe-links {
+    padding: 2rem;
+}
+
+.recipe-links h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+}
+
+.recipe-links ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.recipe-links li {
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-links li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.recipe-links a {
+    display: block;
+    padding: 1.5rem 1rem;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.recipe-links a:hover {
+    color: var(--white);
+    background-color: var(--accent-color);
+    border-radius: 8px;
+}
+
+/* Estilos para las páginas de recetas individuales */
+.recipe-main h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+.recipe-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.recipe-image {
+    flex: 1;
+    min-width: 300px;
+    max-width: 100%;
+}
+
+.recipe-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.recipe-content {
+    flex: 2;
+    min-width: 400px;
+}
+
+.recipe-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: var(--accent-color);
+    margin-top: 1.5rem;
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 0.5rem;
+}
+
+.recipe-content p, .recipe-content li {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.recipe-content ul, .recipe-content ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.recipe-content li {
+    margin-bottom: 0.5rem;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--accent-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    background-color: #E68FAC; /* Un tono un poco más oscuro del rosa pastel */
+}
+
+
+footer {
+    background-color: var(--accent-color);
+    color: var(--white);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: auto;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+
+/* Media Queries para responsividad */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.8rem;
+    }
+
+    .recipe-links ul {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-details {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .recipe-content {
+        min-width: unset;
+    }
+
+    main {
+        margin: 1rem auto;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    .recipe-links h2, .recipe-content h2 {
+        font-size: 2rem;
+    }
+
+    .recipe-links a {
+        font-size: 1.2rem;
+    }
+
+    .recipe-content p, .recipe-content li {
+        font-size: 1rem;
+    }
+}
